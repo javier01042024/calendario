@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DayContent, TU_WHATSAPP } from "@/data/days";
+import { DayContent } from "@/data/days";
 
 interface Props {
   content: DayContent;
@@ -19,6 +19,7 @@ const Arrow = ({ dir }: { dir: "l" | "r" }) => (
 
 export default function DayModal({ content, onClose, onPrev, onNext }: Props) {
   const [imgOk, setImgOk] = useState(true);
+  const [revealed, setRevealed] = useState(!content.notice);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -34,10 +35,6 @@ export default function DayModal({ content, onClose, onPrev, onNext }: Props) {
       document.body.style.overflow = prevOverflow;
     };
   }, [onClose, onPrev, onNext]);
-
-  const wa = `https://wa.me/${TU_WHATSAPP}?text=${encodeURIComponent(
-    `Quiero canjear mi vale del ${content.day} de diciembre: ${content.title}`
-  )}`;
 
   return (
     <div
@@ -95,7 +92,21 @@ export default function DayModal({ content, onClose, onPrev, onNext }: Props) {
             </figure>
           )}
 
-          {content.message.includes("\n") ? (
+          {!revealed ? (
+            <div className="text-center">
+              <p className="font-serif text-xl italic leading-8 text-stone-700">
+                {content.notice}
+              </p>
+              <button
+                onClick={() => setRevealed(true)}
+                className="mt-6 rounded-full bg-gradient-to-r from-red-700 to-red-900 px-6 py-2.5 text-sm
+                  font-semibold uppercase tracking-[0.15em] text-amber-100 shadow-lg transition
+                  hover:scale-105"
+              >
+                Ver frase
+              </button>
+            </div>
+          ) : content.message.includes("\n") ? (
             <blockquote className="text-center">
               <span className="block font-display text-4xl leading-none text-amber-600/60">“</span>
               <p className="whitespace-pre-line font-serif text-lg italic leading-8 text-stone-700">
@@ -103,28 +114,9 @@ export default function DayModal({ content, onClose, onPrev, onNext }: Props) {
               </p>
             </blockquote>
           ) : (
-            <p className="text-center text-[15px] leading-7 text-stone-700">{content.message}</p>
-          )}
-
-          {content.voucher && (
-            <div className="relative mt-6 rounded-2xl bg-gradient-to-br from-red-800 to-red-950 p-5 text-center text-amber-100 shadow-lg">
-              <span className="absolute -left-3 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-[#f8eed4]" />
-              <span className="absolute -right-3 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-[#f8eed4]" />
-              <p className="text-[10px] uppercase tracking-[0.35em] text-amber-300">Vale</p>
-              <div className="my-3 border-t border-dashed border-amber-300/40" />
-              <p className="font-serif text-xl leading-7">{content.voucher}</p>
-              <div className="my-3 border-t border-dashed border-amber-300/40" />
-              <p className="text-xs text-amber-200/70">Sin vencimiento · Se canjea avisando</p>
-              <a
-                href={wa}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-block rounded-full bg-amber-300 px-5 py-2 text-sm font-semibold
-                  text-red-950 transition hover:bg-amber-200"
-              >
-                Canjear por WhatsApp
-              </a>
-            </div>
+            <p className="animate-card text-center text-[15px] leading-7 text-stone-700">
+              {content.message}
+            </p>
           )}
         </div>
 

@@ -1,11 +1,11 @@
 export const TU_NOMBRE = "Javier";
 export const SU_NOMBRE = "Oriana";
-export const TU_WHATSAPP = ""; // ej: "584121234567" (código de país, sin + ni espacios)
 
 export interface DayContent {
   day: number;
   title: string;
   message: string;
+  notice?: string;
   image?: string;
   caption?: string;
   voucher?: string;
@@ -28,9 +28,11 @@ export const days: DayContent[] = [
   },
   {
     day: 3,
-    title: "Déjate sorprender",
+    title: "Una frase para ti",
+    notice:
+      "Tenía una sorpresa para hoy, pero como no se va a poder... Toca una frase.",
     message:
-      "Hay algo que quiero darte yo, en persona, cuando nos veamos. No voy a decirte qué es ni cuándo, solo que lo pensé pensando en ti. Déjate sorprender.",
+      "Hay personas que hacen que un día cualquiera se sienta especial, y tú eres una de ellas. Que hoy te encuentres con cosas bonitas y con motivos de sobra para sonreír.",
   },
   {
     day: 4,
