@@ -88,11 +88,11 @@ export const days: DayContent[] = [
     message:
       "Contigo aprendí que querer a alguien también es paciencia, es escuchar y es elegir cada día. No hace falta que todo sea perfecto para que sea bonito. Gracias por enseñármelo sin darte cuenta.",
   },
-  {
+{
     day: 13,
-    title: "Diciembre",
+    title: "Un acertijo para ti",
     message:
-      "Baja un poco la temperatura\ny la ciudad se pone distinta:\nluces en las ventanas,\nmúsica en alguna esquina.\n\nYo camino por ahí\ny todo me recuerda\nque este año te tengo cerca.",
+      "Hoy toca jugar un poco con tu curiosidad:\n\nParece que falta mucho, pero ya viene en camino,\nno hace ruido ni avisa cuándo cambia el destino.\nNo está en el calendario ni tiene fecha marcada,\npero cuando menos lo pienses, llegará sin decir nada.\n\nNo intentes adivinar cuándo va a pasar,\nque lo mejor de una sorpresa es cuando llega sin avisar.",
   },
     {
     day: 14,
