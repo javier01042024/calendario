@@ -70,11 +70,11 @@ export const days: DayContent[] = [
     message:
       "No tengo prisa por llegar a ningún lado mientras sea contigo. Me gusta lo que somos hoy y me emociona lo que viene. Quiero que nos tomemos el tiempo de disfrutar cada etapa.",
   },
-  {
+{
     day: 10,
-    title: "Otra vez, déjate sorprender",
+    title: "Todo lo que siento por ti",
     message:
-      "Sí, otra vez. Hay algo más que quiero entregarte con mis propias manos, mirándote a la cara cuando lo abras. Tampoco te lo voy a adelantar. Lo único que tienes que hacer es esperar y dejarte sorprender.",
+      "Hoy no hay sorpresas ni acertijos, solo las ganas de decirte con calma cuánto te amo. Desde que llegaste a mi vida, todo tiene otro sentido y cada día a tu lado se siente como un regalo que no quiero dar por sentado. Me encanta tu forma de ser, tu risa, tu manera de cuidar lo nuestro y la paz que me das incluso en los días más pesados. Gracias por elegirme, por acompañarme y por construir conmigo esta historia tan bonita. No importa cuánto pase el tiempo, siempre voy a querer seguir sumando momentos contigo.",
   },
   {
     day: 11,
