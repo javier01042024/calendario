@@ -5,7 +5,9 @@ import Garland from "@/components/Garland";
 import Ambient from "@/components/Ambient";
 import DayCard from "@/components/DayCard";
 import DayModal from "@/components/DayModal";
+import Day18Story from "@/components/Day18Story";
 import { days, DayContent, SU_NOMBRE, TU_NOMBRE } from "@/data/days";
+import { STORY_DAY } from "@/data/story";
 import { isUnlocked, unlockTime, YEAR, TOTAL_DAYS } from "@/lib/unlock";
 
 const STORAGE_KEY = "adviento-abiertos";
@@ -16,17 +18,17 @@ export default function Home() {
   const [opened, setOpened] = useState<number[]>([]);
 
   useEffect(() => {
-    const initialUpdate = setTimeout(() => {
+    const id = setInterval(() => setNow(new Date()), 30000);
+    const initialId = setTimeout(() => {
       setNow(new Date());
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) setOpened(JSON.parse(raw));
       } catch {}
     }, 0);
-    const id = setInterval(() => setNow(new Date()), 30000);
     return () => {
-      clearTimeout(initialUpdate);
       clearInterval(id);
+      clearTimeout(initialId);
     };
   }, []);
 
@@ -125,7 +127,7 @@ export default function Home() {
                 hasContent={!!content}
                 isToday={n === today}
                 seen={opened.includes(n)}
-                special={!!content?.image}
+                special={!!content?.image || n === STORY_DAY}
                 onOpen={() => content && open(content)}
               />
             );
@@ -140,15 +142,18 @@ export default function Home() {
         </footer>
       </div>
 
-      {selected && (
-        <DayModal
-          key={selected.day}
-          content={selected}
-          onClose={() => setSelected(null)}
-          onPrev={prev ? () => open(prev) : undefined}
-          onNext={next ? () => open(next) : undefined}
-        />
-      )}
+      {selected &&
+        (selected.day === STORY_DAY ? (
+          <Day18Story key={selected.day} onClose={() => setSelected(null)} />
+        ) : (
+          <DayModal
+            key={selected.day}
+            content={selected}
+            onClose={() => setSelected(null)}
+            onPrev={prev ? () => open(prev) : undefined}
+            onNext={next ? () => open(next) : undefined}
+          />
+        ))}
     </main>
   );
 }

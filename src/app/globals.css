@@ -98,3 +98,14 @@ body::before {
     animation-iteration-count: 1 !important;
   }
 }
+.book-next { animation: book-next 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.book-prev { animation: book-prev 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes book-next {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes book-prev {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}

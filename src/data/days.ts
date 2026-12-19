@@ -118,13 +118,10 @@ export const days: DayContent[] = [
     message:
       "No fue un día en particular.\nFueron muchos días normales\nsumados con paciencia:\nuna charla, una espera,\nuna manera de quedarse.\n\nAsí se hace lo que dura.",
   },
-  {
+   {
     day: 18,
-    title: "Un 18 empezamos a hablar",
-    message:
-      "Un 18 empezamos a hablar. No sabía que esa conversación iba a cambiarlo todo. A veces lo más importante empieza de la forma más normal, con un mensaje cualquiera. Y míranos ahora. Si pudiera volver a ese día, volvería a escribirte sin pensarlo dos veces.",
-    image: "/fotos/dia-18.jpg",
-    caption: "Desde esa primera conversación",
+    title: "Nuestra historia",
+    message: "Un 18 empezamos a hablar.",
   },
   {
     day: 19,
